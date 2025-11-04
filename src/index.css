@@ -23,14 +23,24 @@ body {
   display: flex;
   align-items: center;
   justify-content: center;
+  background-image: linear-gradient(
+    to top left,
+    var(--color-light),
+    var(--color-medium)
+  );
+  background-color: var(--color-light);
+  line-height: 1.6;
 }
 
 .app {
   min-height: 66vh;
   display: grid;
-  grid-template-columns: 34rem 44rem;
+  grid-template-columns: 36rem 48rem;
   column-gap: 4rem;
   align-items: start;
+  background-color: var(--color-lightest);
+  border-radius: 9px;
+  box-shadow: 0 2.4rem 4.8rem rgba(0, 0, 0, 0.1);
 }
 
 .button {
@@ -38,7 +48,7 @@ body {
   color: #343a40;
   padding: 0.8rem 1.2rem;
   border: none;
-  border-radius: 7px;
+  border-radius: 9px;
   font-weight: bold;
   cursor: pointer;
   transition: 0.3s;
@@ -53,7 +63,7 @@ body {
   display: flex;
   flex-direction: column;
   gap: 0.4rem;
-  font-size: 1.4rem;
+  font-size: 1.5rem;
   margin-bottom: 2rem;
 }
 
@@ -63,8 +73,8 @@ body {
   align-items: center;
   column-gap: 1.6rem;
 
-  padding: 1.2rem;
-  border-radius: 7px;
+  padding: 1.4rem;
+  border-radius: 9px;
   transition: 0.5s;
 }
 
@@ -108,23 +118,23 @@ body {
 }
 
 form {
-  font-size: 1.6rem;
+  font-size: 1.7rem;
   display: grid;
   align-items: center;
   gap: 1.2rem;
 
-  background-color: var(--color-lightest);
-  border-radius: 7px;
+  background-color: #fff;
+  border-radius: 9px;
 }
 
 .form-add-friend {
   grid-template-columns: 1fr 1.5fr;
   margin-bottom: 1.6rem;
-  padding: 1.2rem;
+  padding: 2.4rem;
 }
 .form-split-bill {
   grid-template-columns: 1fr 12rem;
-  padding: 3.2rem 4rem;
+  padding: 4.8rem;
 }
 
 label {
@@ -140,12 +150,12 @@ label::first-letter {
 input,
 select {
   font-family: inherit;
-  color: inherit;
+  color: #555;
   font-size: 1.5rem;
   padding: 0.7rem;
   text-align: center;
   border: 1px solid var(--color-light);
-  border-radius: 4px;
+  border-radius: 5px;
   transition: 0.3s;
 }
 
@@ -162,8 +172,37 @@ form .button {
 
 form h2 {
   grid-column: 1 / -1;
-  font-size: 2.2rem;
+  font-size: 2.6rem;
   text-transform: uppercase;
   letter-spacing: -0.5px;
   margin-bottom: 1.6rem;
+}
+
+/* MEDIA QUERIES */
+
+/* For tablets and smaller devices */
+@media (max-width: 850px) {
+  .app {
+    grid-template-columns: 1fr;
+    max-width: 50rem;
+    margin: 0 auto;
+    row-gap: 4rem;
+  }
+
+  body {
+    align-items: flex-start;
+    padding-top: 2rem;
+  }
+
+  .form-add-friend {
+    padding: 2rem;
+  }
+
+  .form-split-bill {
+    padding: 3.2rem;
+  }
+
+  h2 {
+    font-size: 2.4rem;
+  }
 }
